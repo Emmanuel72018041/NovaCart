@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaCart — Everyday finds, delivered</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">N</span> nova<span>cart</span></a>
+    <nav><a href="#shop">Shop</a><a href="#why">Why NovaCart</a></nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="adminToggle" title="Manage products">⚙ <span>Manage</span></button>
+      <button class="cart-button" id="cartToggle">Bag <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">THE EVERYDAY EDIT · 2026</p>
+        <h1>Good things.<br><em>Better living.</em></h1>
+        <p class="hero-text">Thoughtful essentials, useful tech, and little upgrades that make every day better.</p>
+        <a class="primary-btn" href="#shop">Explore the collection <span>↗</span></a>
+        <div class="hero-note"><span class="status-dot"></span> Fresh finds added regularly</div>
+      </div>
+      <div class="hero-art">
+        <div class="art-circle"></div>
+        <div class="art-card art-card-one"><span>NEW ARRIVAL</span><strong>Make room<br>for better.</strong><small>THE NOVACART EDIT</small></div>
+        <div class="art-card art-card-two"><span>01 / 03</span><div class="art-orb"></div><small>DESIGNED FOR DAILY LIFE</small></div>
+        <div class="art-sticker">SHOP<br>SMART ✳</div>
+      </div>
+    </section>
+
+    <section class="trust-row" id="why">
+      <div><b>01</b><span>Curated essentials</span></div>
+      <div><b>02</b><span>Simple, secure demo checkout</span></div>
+      <div><b>03</b><span>Your bag stays saved</span></div>
+    </section>
+
+    <section class="shop-section" id="shop">
+      <div class="section-heading">
+        <div><p class="eyebrow">FIND YOUR NEXT FAVOURITE</p><h2>Shop the collection<span>.</span></h2></div>
+        <p class="result-count" id="resultCount">Loading products…</p>
+      </div>
+      <div class="toolbar">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search products…" /></label>
+        <select id="categoryFilter" aria-label="Filter by category"><option value="all">All categories</option></select>
+        <select id="sortSelect" aria-label="Sort products">
+          <option value="featured">Sort: Featured</option><option value="low">Price: Low to high</option>
+          <option value="high">Price: High to low</option><option value="name">Name: A to Z</option>
+        </select>
+      </div>
+      <div class="product-grid" id="productGrid">
+        <div class="loading-card">Finding good things for you…</div>
+      </div>
+      <p class="empty-state hidden" id="emptyState">No products match your search. Try another term.</p>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">N</span> nova<span>cart</span></a><p>Good things for everyday living.</p><small>© 2026 NovaCart · Student project demonstration</small></footer>
+
+  <div class="overlay hidden" id="overlay"></div>
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping bag">
+    <div class="drawer-head"><div><p class="eyebrow">YOUR SELECTION</p><h3>Your bag <span id="drawerCount">(0)</span></h3></div><button class="close-btn" data-close>×</button></div>
+    <div id="cartItems" class="cart-items"><p class="muted">Your bag is waiting for something good.</p></div>
+    <div class="cart-bottom"><div class="total-line"><span>Subtotal</span><strong id="cartTotal">₹0.00</strong></div><p class="muted tiny">Demo checkout only. No payment will be collected.</p><button class="primary-btn full" id="checkoutBtn">Continue to checkout ↗</button></div>
+  </aside>
+
+  <section class="modal hidden" id="adminModal" role="dialog" aria-modal="true" aria-label="Product manager">
+    <div class="modal-head"><div><p class="eyebrow">STORE CONTROL</p><h3>Manage products</h3></div><button class="close-btn" data-close>×</button></div>
+    <p class="muted">Create, update, or delete products in your store. Changes are saved in this browser.</p>
+    <form id="productForm" class="product-form">
+      <input type="hidden" id="productId" />
+      <label>Product name<input id="productName" required maxlength="70" placeholder="e.g. Wireless headphones" /></label>
+      <div class="form-row"><label>Price (₹)<input id="productPrice" type="number" min="1" step="0.01" required placeholder="1499" /></label><label>Category<input id="productCategory" required placeholder="Electronics" /></label></div>
+      <label>Image URL<input id="productImage" type="url" placeholder="https://…" /></label>
+      <label>Description<textarea id="productDescription" rows="2" maxlength="180" placeholder="A short product description"></textarea></label>
+      <div class="form-actions"><button class="primary-btn" type="submit" id="saveProductBtn">Add product</button><button class="secondary-btn hidden" type="button" id="cancelEdit">Cancel edit</button></div>
+    </form>
+    <div class="admin-list-head"><b>Current products</b><span id="adminProductCount"></span></div>
+    <div id="adminProductList" class="admin-list"></div>
+  </section>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
